@@ -10,6 +10,8 @@ export default function KartuItem({ item }) {
       <p>
         {kategori} · {alamat}
       </p>
+      <p>Mulai Rp {Number(hargaRataRata).toLocaleString('id-ID')}</p>
+      <p>Jam buka: {jamBuka}</p>
     </article>
   )
 }
