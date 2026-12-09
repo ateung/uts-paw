@@ -3,21 +3,21 @@ import useKoleksi from '../hooks/useKoleksi.js'
 import mahasiswa from '../../mahasiswa.json'
 
 export default function Beranda() {
-  const { items, categories, loading, error } = useKoleksi()
+  const { items, loading } = useKoleksi()
+  const jumlahKategori = new Set(items.map((item) => item.kategori)).size
 
   return (
     <section>
-      <p>Direktori Kuliner Sekitar Kampus</p>
-      <h1>Temukan kuliner favoritmu</h1>
+      <h1>Daftar Tugas</h1>
       <p>Tema: {mahasiswa.tema}</p>
       {loading ? (
-        <p role="status">Memuat ringkasan…</p>
-      ) : error ? (
-        <p role="alert">Gagal memuat data: {error}</p>
+        <p>Memuat ringkasan...</p>
       ) : (
-        <p>Ada {items.length} tempat kuliner dalam {categories.length} kategori.</p>
+        <p>
+          Ada {items.length} tugas dalam {jumlahKategori} kategori.
+        </p>
       )}
-      <Link to="/koleksi">Jelajahi koleksi kuliner</Link>
+      <Link to="/koleksi">Lihat semua tugas</Link>
     </section>
   )
 }

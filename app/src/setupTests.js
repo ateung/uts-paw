@@ -4,6 +4,7 @@ import { afterEach } from 'vitest'
 
 afterEach(() => {
   cleanup()
+  localStorage.clear()
 })
 
 // jsdom tidak punya matchMedia; beberapa pustaka UI (mis. antd) membutuhkannya.
